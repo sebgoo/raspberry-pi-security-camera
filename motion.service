@@ -1,0 +1,20 @@
+[Unit]
+Description=Motion detection service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=raspberrypi
+Group=raspberrypi
+SupplementaryGroups=video gpio i2c render input
+WorkingDirectory=/home/raspberrypi
+ExecStart=/home/raspberrypi/mpenv/bin/python /home/raspberrypi/motion_to_log.py
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
