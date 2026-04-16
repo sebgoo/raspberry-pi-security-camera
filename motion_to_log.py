@@ -107,7 +107,7 @@ TRASH_FILES_DIR = "/home/raspberrypi/.local/share/Trash/files"
 TRASH_INFO_DIR = "/home/raspberrypi/.local/share/Trash/info"
 
 # Z tychto priecinkov sa mazu subory starsie ako DELETE_AFTER_DAYS
-# Pozor: priecinok /captures/faces/authorized tu zamerne nie je
+# priecinok /captures/faces/authorized tu zamerne nie je
 cleanup_dirs = [
     images_dir,
     annotated_dir,
@@ -394,7 +394,7 @@ def cleanup_old_images_and_trash(fh=None):
     for d in cleanup_dirs:
         total_deleted += delete_old_files_from_dir(d, older_than_seconds, fh)
 
-    # Mazanie starych suborov aj z kosa
+    # Mazanie starych suborov 
     total_deleted += delete_old_files_recursive(TRASH_FILES_DIR, older_than_seconds, fh)
     total_deleted += delete_old_files_from_dir(TRASH_INFO_DIR, older_than_seconds, fh)
 
